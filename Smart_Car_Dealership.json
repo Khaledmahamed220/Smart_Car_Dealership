@@ -1,0 +1,149 @@
+{
+  "name": "Smart_Car_Dealership",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "4356c925-30a2-42b7-a65f-af9e4eb7ca59",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -528,
+        -16
+      ],
+      "id": "f59a4984-2f80-4deb-9fef-93238e532e0e",
+      "name": "Webhook",
+      "webhookId": "4356c925-30a2-42b7-a65f-af9e4eb7ca59"
+    },
+    {
+      "parameters": {
+        "sendTo": "khaledmahamed220@gmail.com",
+        "subject": "smart car dealership",
+        "emailType": "text",
+        "message": "=a car has just been sold . here are the details:\ncar type :{{ $json.body.car }}\nprice: {{ $json.body.price }}\nbuyer: {{ $json.body.buyer }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -272,
+        -96
+      ],
+      "id": "766ca1f6-5841-494b-a2a7-ce53c121bf05",
+      "name": "Send a message",
+      "webhookId": "2d1bd6d6-f081-43d2-acca-fa6cb92a407f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "tHkYRO6bf9E5S3Xt",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ygEaBy4dI-xd0ytcz1ZCsVtjWpSgkF5p-DIrKm1XsGw",
+          "mode": "list",
+          "cachedResultName": "smart car dealership",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ygEaBy4dI-xd0ytcz1ZCsVtjWpSgkF5p-DIrKm1XsGw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ygEaBy4dI-xd0ytcz1ZCsVtjWpSgkF5p-DIrKm1XsGw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.body.buyer }}",
+            "type": "={{ $json.body.car }}",
+            "price": "={{ $json.body.price }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -272,
+        96
+      ],
+      "id": "88b89cbb-c568-4041-ba16-c9a7a012cf7f",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gEDoh7gGJrxGAJOE",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e56dc8ad-1d46-40be-a81f-e5a25788813e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0975231faabc3c337c8acf7d1681744bb2128edf1ec0a0035c737dc89ba1a5d8"
+  },
+  "id": "RbnnaiPXkRxrcGqa",
+  "tags": []
+}
